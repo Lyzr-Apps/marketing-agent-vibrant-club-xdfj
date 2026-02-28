@@ -1,0 +1,91 @@
+{
+  "app_name": "Marketing Command Center",
+  "agents": {
+    "content_writer": {
+      "agent_id": "69a279b58e6d0e51fd5cd35d",
+      "name": "Content Writer Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.75,
+      "top_p": 0.95,
+      "managed_by": "69a279cdcc44e0dcaf39e895",
+      "image_output": false,
+      "voice": false,
+      "file_output": false,
+      "response_schema_file": "response_schemas/content_writer_agent_response.json"
+    },
+    "seo_analyst": {
+      "agent_id": "69a279b5ad98307a3fb27902",
+      "name": "SEO Analyst Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_by": "69a279cdcc44e0dcaf39e895",
+      "image_output": false,
+      "voice": false,
+      "file_output": false,
+      "response_schema_file": "response_schemas/seo_analyst_agent_response.json"
+    },
+    "marketing_content_manager": {
+      "agent_id": "69a279cdcc44e0dcaf39e895",
+      "name": "Marketing Content Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "agent_id": "69a279b58e6d0e51fd5cd35d",
+          "name": "Content Writer Agent"
+        },
+        {
+          "agent_id": "69a279b5ad98307a3fb27902",
+          "name": "SEO Analyst Agent"
+        }
+      ],
+      "image_output": false,
+      "voice": false,
+      "file_output": false,
+      "response_schema_file": "response_schemas/marketing_content_manager_response.json"
+    },
+    "graphic_designer": {
+      "agent_id": "69a279b6e558069e826f03ed",
+      "name": "Graphic Designer Agent",
+      "type": "independent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "image_output": true,
+      "image_output_config": {
+        "model": "dall-e-3"
+      },
+      "voice": false,
+      "file_output": false,
+      "response_schema_file": "response_schemas/graphic_designer_agent_response.json"
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Campaign Brief", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Marketing Content Manager", "nodeCategory": "agent"},
+      {"id": "content_writer", "type": "Agent", "label": "Content Writer Agent", "nodeCategory": "agent"},
+      {"id": "seo_analyst", "type": "Agent", "label": "SEO Analyst Agent", "nodeCategory": "agent"},
+      {"id": "graphic_designer", "type": "Agent", "label": "Graphic Designer Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Final Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "content_writer"},
+      {"source": "manager_agent", "target": "seo_analyst"},
+      {"source": "input_node", "target": "graphic_designer"},
+      {"source": "content_writer", "target": "output_node"},
+      {"source": "seo_analyst", "target": "output_node"},
+      {"source": "graphic_designer", "target": "output_node"}
+    ]
+  }
+}

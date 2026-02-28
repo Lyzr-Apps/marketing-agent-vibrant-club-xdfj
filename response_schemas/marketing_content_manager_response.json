@@ -1,0 +1,71 @@
+{
+  "agent_name": "Marketing Content Manager",
+  "agent_id": "69a279cdcc44e0dcaf39e895",
+  "description": "Coordinates content creation and SEO optimization workflow; routes the brief to sub-agents and aggregates final SEO-optimized content for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_schema": {
+    "content_type": "string",
+    "title": "string",
+    "content": "string",
+    "word_count": "number",
+    "target_audience": "string",
+    "tone": "string",
+    "keywords_used": [
+      "string"
+    ],
+    "seo_score": "number",
+    "readability_score": "number",
+    "keyword_analysis": [
+      {
+        "keyword": "string",
+        "density": "number",
+        "occurrences": "number"
+      }
+    ],
+    "meta_title": "string",
+    "meta_description": "string",
+    "heading_structure_score": "number",
+    "content_length_assessment": "string",
+    "improvement_suggestions": [
+      {
+        "priority": "number",
+        "suggestion": "string",
+        "impact": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "content_type": "sample string",
+    "title": "sample string",
+    "content": "sample string",
+    "word_count": 0,
+    "target_audience": "sample string",
+    "tone": "sample string",
+    "keywords_used": [
+      "sample string"
+    ],
+    "seo_score": 0,
+    "readability_score": 0,
+    "keyword_analysis": [
+      {
+        "keyword": "sample string",
+        "density": 0,
+        "occurrences": 0
+      }
+    ],
+    "meta_title": "sample string",
+    "meta_description": "sample string",
+    "heading_structure_score": 0,
+    "content_length_assessment": "sample string",
+    "improvement_suggestions": [
+      {
+        "priority": 0,
+        "suggestion": "sample string",
+        "impact": "sample string"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agent_name": "Graphic Designer Agent",
+  "agent_id": "69a279b6e558069e826f03ed",
+  "description": "Generates marketing visuals — social media graphics, blog hero images, ad banners, and email headers based on brief context and content",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": true,
+  "response_schema": {
+    "image_description": "string",
+    "style": "string",
+    "prompt_used": "string",
+    "design_notes": "string"
+  },
+  "example_response": {
+    "image_description": "A vibrant social media banner featuring modern typography",
+    "style": "social_banner",
+    "prompt_used": "Create a social media banner for marketing campaign",
+    "design_notes": "Used bold colors and clean layout"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "agent_name": "SEO Analyst Agent",
+  "agent_id": "69a279b5ad98307a3fb27902",
+  "description": "Performs keyword optimization, readability scoring, meta tag generation, heading structure analysis, and provides actionable SEO improvement suggestions",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_schema": {
+    "seo_score": "number",
+    "readability_score": "number",
+    "keyword_analysis": [
+      {
+        "keyword": "string",
+        "density": "number",
+        "occurrences": "number"
+      }
+    ],
+    "meta_title": "string",
+    "meta_description": "string",
+    "heading_structure_score": "number",
+    "content_length_assessment": "string",
+    "improvement_suggestions": [
+      {
+        "priority": "number",
+        "suggestion": "string",
+        "impact": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "seo_score": 85,
+    "readability_score": 72,
+    "keyword_analysis": [
+      {
+        "keyword": "marketing",
+        "density": 2.5,
+        "occurrences": 8
+      }
+    ],
+    "meta_title": "Sample Meta Title",
+    "meta_description": "Sample meta description for SEO optimization.",
+    "heading_structure_score": 90,
+    "content_length_assessment": "Content length is optimal for blog post format.",
+    "improvement_suggestions": [
+      {
+        "priority": 1,
+        "suggestion": "Add more internal links",
+        "impact": "high"
+      }
+    ]
+  }
+}
